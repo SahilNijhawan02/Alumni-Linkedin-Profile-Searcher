@@ -1,0 +1,112 @@
+{
+	"info": {
+		"_postman_id": "alumni-linkedin-searcher-collection",
+		"name": "Alumni LinkedIn Profile Searcher",
+		"description": "API collection for testing the Alumni LinkedIn Profile Searcher application",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Search Alumni Profiles",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"university\": \"University of XYZ\",\n  \"designation\": \"Software Engineer\",\n  \"passoutYear\": \"2020\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/alumni/search",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"alumni",
+						"search"
+					]
+				},
+				"description": "Search for alumni profiles using university, designation, and optional passout year"
+			},
+			"response": []
+		},
+		{
+			"name": "Get All Alumni Profiles",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/alumni/all",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"alumni",
+						"all"
+					]
+				},
+				"description": "Retrieve all stored alumni profiles from the database"
+			},
+			"response": []
+		},
+		{
+			"name": "Get Alumni Profiles by University",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/alumni/university/{{university_name}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"alumni",
+						"university",
+						"{{university_name}}"
+					]
+				},
+				"description": "Retrieve alumni profiles filtered by university name"
+			},
+			"response": []
+		},
+		{
+			"name": "Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/alumni/health",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"alumni",
+						"health"
+					]
+				},
+				"description": "Check if the service is running and healthy"
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		},
+		{
+			"key": "university_name",
+			"value": "University of XYZ",
+			"type": "string"
+		}
+	]
+} 

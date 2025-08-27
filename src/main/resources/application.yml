@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: alumni-linkedin-searcher
+  
+  datasource:
+    url: jdbc:postgresql://localhost:5432/alumni_db
+    username: postgres
+    password: password
+    driver-class-name: org.postgresql.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    defer-datasource-initialization: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+  
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+  
+  jackson:
+    default-property-inclusion: non_null
+
+server:
+  port: 8080
+
+phantom-buster:
+  api:
+    base-url: https://api.phantom-buster.com
+    api-key: ${PHANTOM_BUSTER_API_KEY:your-api-key-here}
+    agent-id: ${PHANTOM_BUSTER_AGENT_ID:your-agent-id-here}
+    timeout: 30000
+
+logging:
+  level:
+    com.alumni: DEBUG
+    org.springframework.web: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE 
